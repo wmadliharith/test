@@ -137,3 +137,11 @@ class WeightProjectionResponse(BaseModel):
     one_month: Optional[float] = Field(default=None, examples=[58.0])
     three_months: Optional[float] = Field(default=None, examples=[57.0])
 
+
+class MealPlanRequest(BaseModel):
+    suggestion: str = Field(..., examples=["I want a high-protein breakfast"])
+
+
+class MealPlanResponse(BaseModel):
+    meal_plan: str = Field(..., examples=["Grilled Chicken Salad..."])
+    suggestion: str = Field(..., examples=["I want a high-protein breakfast"])

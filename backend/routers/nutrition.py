@@ -198,3 +198,73 @@ def get_daily_summary_endpoint(
         raise HTTPException(status_code=400, detail="Invalid date format")
     
     return summary
+
+
+@router.get("/log/{date}")
+def get_nutrition_log_endpoint(
+    date: str,
+    user_id: str = Depends(get_user_id),
+    db: Session = Depends(get_db)
+):
+    """
+    GET /api/v1/nutrition/log/{date}
+    Get nutrition log for a specific date (alias for /{date})
+    """
+    # Validate date format
+    try:
+        datetime.strptime(date, "%Y-%m-%d")
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Date must be in YYYY-MM-DD format")
+    
+    result = get_nutrition_log_by_date(db, user_id, date)
+    
+    if result is None:
+        raise HTTPException(status_code=400, detail="Invalid date format")
+    
+    daily_log_dict = serialize_daily_log(result["daily_log"])
+    meal_entries_list = [serialize_meal_entry(meal) for meal in result["meal_entries"]]
+    
+    return {
+        "date": date,
+        "daily_log": daily_log_dict,
+        "meal_entries": meal_entries_list
+    }
+
+
+@router.post("/meal-plan", response_model=schemas.MealPlanResponse)
+def generate_meal_plan(
+    request: schemas.MealPlanRequest,
+    user_id: str = Depends(get_user_id),
+    db: Session = Depends(get_db)
+):
+    """
+    POST /api/v1/nutrition/meal-plan
+    Generate meal plan based on user suggestion
+    """
+    from backend.routers.settings import UserSettings
+    
+    suggestion = request.suggestion
+    
+    # Get user settings
+    settings = db.query(UserSettings).filter_by(user_id=user_id).first()
+    
+    # Placeholder meal plan generation
+    # In production, this would call Claude API
+    goal = settings.goal if settings else 'maintain'
+    calorie_goal = settings.daily_calorie_goal if settings else 2000
+    
+    meal_plan = f"""Based on your request for "{suggestion}" and your goal to {goal} weight (target: {calorie_goal} kcal/day), here's a suggested meal:
+
+**Grilled Chicken Salad with Quinoa**
+- 150g grilled chicken breast (250 kcal, 45g protein)
+- 100g quinoa (120 kcal, 4g protein, 22g carbs)
+- Mixed greens, tomatoes, cucumber (30 kcal)
+- Olive oil vinaigrette (80 kcal, 9g fat)
+- Total: ~480 kcal, 49g protein, 22g carbs, 9g fat
+
+This meal is high in protein, moderate in carbs, and fits well within your daily calorie target."""
+    
+    return {
+        "meal_plan": meal_plan,
+        "suggestion": suggestion
+    }

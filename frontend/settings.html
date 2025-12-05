@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitnus · Settings</title>
+  <style>
+    :root {
+      --bg: #f4f5f9;
+      --card: #ffffff;
+      --accent: #ff7a1a;
+      --accent-soft: rgba(255, 122, 26, 0.08);
+      --accent-strong: #ea580c;
+      --text-main: #111827;
+      --text-soft: #6b7280;
+      --success: #059669;
+      --error: #b91c1c;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 26, 0.12), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.06), transparent 60%),
+        var(--bg);
+      padding: 1.5rem;
+    }
+
+    .shell {
+      width: min(720px, 96vw);
+      background: var(--card);
+      border-radius: 32px;
+      padding: 2.1rem 2.5rem 2rem;
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+      gap: 1rem;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .logo-symbol {
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 20% 0%, #fef3c7, #ff7a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 14px 26px rgba(249, 115, 22, 0.45);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text-main {
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent-strong);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    .back-link:hover {
+      opacity: 0.8;
+    }
+
+    h1 {
+      margin: 0 0 0.3rem;
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      margin: 0 0 1.8rem;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .user-id-display {
+      margin-bottom: 1.5rem;
+      padding: 0.6rem 1rem;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .user-id-display span:first-child {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .user-id-display span:last-child {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-strong);
+      font-family: 'Courier New', monospace;
+    }
+
+    form {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .form-section {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-strong);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    input,
+    select {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(249, 115, 22, 0.3);
+      border-color: rgba(249, 115, 22, 0.7);
+      background: #ffffff;
+    }
+
+    .helper {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .error {
+      margin-top: 0.2rem;
+      font-size: 0.75rem;
+      color: var(--error);
+      display: none;
+    }
+
+    .error.show {
+      display: block;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .primary-btn {
+      border-radius: 12px;
+      border: none;
+      padding: 0.75rem 1.6rem;
+      background: linear-gradient(135deg, #fed7aa, #f97316);
+      color: #111827;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(249, 115, 22, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(249, 115, 22, 0.4);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0);
+    }
+
+    .success-message {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 16px;
+      background: rgba(5, 150, 105, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      color: var(--success);
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        padding: 1.8rem 1.6rem 1.7rem;
+        border-radius: 24px;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .button-row {
+        flex-direction: column;
+      }
+
+      .primary-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="header-row">
+      <div class="logo-mark">
+        <div class="logo-symbol">F</div>
+        <div class="logo-text">
+          <span class="logo-text-main">Fitnus</span>
+          <span class="logo-text-sub">Settings</span>
+        </div>
+      </div>
+      <a href="index.html" class="back-link">
+        <span>←</span>
+        <span>Back to Home</span>
+      </a>
+    </div>
+
+    <header>
+      <h1>Settings</h1>
+      <p class="subtitle">Update your profile information to keep your goals and recommendations accurate.</p>
+    </header>
+
+    <div id="user-id-display" class="user-id-display">
+      <span>User ID:</span>
+      <span id="user-id-value">Loading...</span>
+    </div>
+
+    <div id="no-profile-message" style="display: none; padding: 1.5rem; border-radius: 16px; background: rgba(255, 122, 26, 0.08); border: 1px solid rgba(255, 122, 26, 0.2); margin-bottom: 1.5rem;">
+      <p style="margin: 0 0 0.75rem; font-size: 0.95rem; color: var(--text-main);">
+        <strong>No profile found.</strong> Please complete the initialization first to set up your profile.
+      </p>
+      <a href="init.html" style="display: inline-block; padding: 0.5rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #fed7aa, #f97316); color: #111827; text-decoration: none; font-weight: 600; font-size: 0.85rem;">
+        Go to Initialization →
+      </a>
+    </div>
+
+    <form id="settings-form" novalidate>
+      <div class="form-section">
+        <div class="section-title">Basic Information</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="10" max="100" required />
+            <div class="helper">Years</div>
+            <div class="error" id="age-error">Please enter a valid age.</div>
+          </div>
+          <div class="field">
+            <label for="sex">Sex</label>
+            <select id="sex" name="sex" required>
+              <option value="">Select</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+            <div class="helper">Used for BMR calculation</div>
+            <div class="error" id="sex-error">Please choose an option.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Body Metrics</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="height">Height</label>
+            <input id="height" name="height" type="number" min="120" max="230" step="0.1" required />
+            <div class="helper">cm</div>
+            <div class="error" id="height-error">Please enter height in cm.</div>
+          </div>
+          <div class="field">
+            <label for="weight">Weight</label>
+            <input id="weight" name="weight" type="number" min="30" max="200" step="0.1" required />
+            <div class="helper">kg</div>
+            <div class="error" id="weight-error">Please enter weight in kg.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Goals</div>
+        <div class="field">
+          <label for="goal">Weight Goal</label>
+          <select id="goal" name="goal" required>
+            <option value="">Select</option>
+            <option value="lose">Lose weight</option>
+            <option value="maintain">Maintain weight</option>
+            <option value="gain">Gain weight</option>
+          </select>
+          <div class="helper">Affects calorie target</div>
+          <div class="error" id="goal-error">Please select a goal.</div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">Training Preferences</div>
+        <div class="field">
+          <label for="training-style">Preferred Training Style</label>
+          <select id="training-style" name="training-style" required>
+            <option value="">Select</option>
+            <option value="home">Home workouts</option>
+            <option value="gym">Gym-based</option>
+            <option value="calisthenics">Calisthenics / bodyweight</option>
+            <option value="mixed">A mix of these</option>
+          </select>
+          <div class="helper">Helps Claude design workouts around your environment</div>
+          <div class="error" id="training-style-error">Please choose a training style.</div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="days-per-week">Days per week</label>
+            <input id="days-per-week" name="days-per-week" type="number" min="1" max="7" required />
+            <div class="helper">Between 1 and 7 days</div>
+            <div class="error" id="days-per-week-error">Please enter days between 1 and 7.</div>
+          </div>
+          <div class="field">
+            <label for="hours-per-day">Hours per training day</label>
+            <input id="hours-per-day" name="hours-per-day" type="number" min="0.25" max="4" step="0.25" required />
+            <div class="helper">Example: 0.5, 1, 1.5 hours</div>
+            <div class="error" id="hours-per-day-error">Please enter between 0.25 and 4 hours.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="time-of-day">Preferred Time of Day</label>
+          <select id="time-of-day" name="time-of-day" required>
+            <option value="">Select</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="evening">Evening</option>
+            <option value="flexible">I'm flexible</option>
+          </select>
+          <div class="helper">Used to suggest when to schedule sessions</div>
+          <div class="error" id="time-of-day-error">Please choose a time of day.</div>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <p style="margin: 0; font-size: 0.85rem; color: var(--text-soft);">
+          Changes will update your profile and recalculate your BMR and calorie goals.
+        </p>
+        <button type="submit" class="primary-btn">Update Settings</button>
+      </div>
+    </form>
+
+    <div id="success-message" class="success-message"></div>
+  </main>
+
+  <script>
+    function loadExistingProfile() {
+      const stored = localStorage.getItem('fitnus_profile');
+      const userId = localStorage.getItem('fitnus_user_id');
+      
+      if (userId) {
+        const userIdEl = document.getElementById('user-id-value');
+        if (userIdEl) userIdEl.textContent = userId;
+      }
+
+      if (!stored) {
+        // No profile found - show message and hide form
+        const noProfileMsg = document.getElementById('no-profile-message');
+        const form = document.getElementById('settings-form');
+        if (noProfileMsg) noProfileMsg.style.display = 'block';
+        if (form) form.style.display = 'none';
+        return;
+      }
+
+      try {
+        const profile = JSON.parse(stored);
+        
+        // Pre-fill all form fields from initialization data
+        if (profile.age) document.getElementById('age').value = profile.age;
+        if (profile.sex) document.getElementById('sex').value = profile.sex;
+        if (profile.height_cm) document.getElementById('height').value = profile.height_cm;
+        if (profile.weight_kg) document.getElementById('weight').value = profile.weight_kg;
+        if (profile.goal) document.getElementById('goal').value = profile.goal;
+        
+        // Training preferences from initialization
+        if (profile.training_style) document.getElementById('training-style').value = profile.training_style;
+        if (profile.days_per_week) document.getElementById('days-per-week').value = profile.days_per_week;
+        if (profile.hours_per_day) document.getElementById('hours-per-day').value = profile.hours_per_day;
+        if (profile.preferred_time_of_day) document.getElementById('time-of-day').value = profile.preferred_time_of_day;
+      } catch (e) {
+        console.warn('Could not parse stored profile:', e);
+        // Show no profile message if parsing fails
+        const noProfileMsg = document.getElementById('no-profile-message');
+        const form = document.getElementById('settings-form');
+        if (noProfileMsg) noProfileMsg.style.display = 'block';
+        if (form) form.style.display = 'none';
+      }
+    }
+
+    function calculateBmr({ sex, age, height, weight }) {
+      const a = Number(age);
+      const h = Number(height);
+      const w = Number(weight);
+      if (sex === 'female') {
+        return 10 * w + 6.25 * h - 5 * a - 161;
+      }
+      return 10 * w + 6.25 * h - 5 * a + 5;
+    }
+
+    function adjustCaloriesForGoal(bmr, goal) {
+      if (goal === 'lose') return bmr - 300;
+      if (goal === 'gain') return bmr + 300;
+      return bmr;
+    }
+
+    loadExistingProfile();
+
+    const form = document.getElementById('settings-form');
+    const successMessage = document.getElementById('success-message');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const age = document.getElementById('age').value;
+      const sex = document.getElementById('sex').value;
+      const height = document.getElementById('height').value;
+      const weight = document.getElementById('weight').value;
+      const goal = document.getElementById('goal').value;
+      const trainingStyle = document.getElementById('training-style').value;
+      const daysPerWeek = document.getElementById('days-per-week').value;
+      const hoursPerDay = document.getElementById('hours-per-day').value;
+      const timeOfDay = document.getElementById('time-of-day').value;
+
+      let isValid = true;
+
+      function setError(id, show) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.toggle('show', show);
+          if (show) isValid = false;
+        }
+      }
+
+      setError('age-error', !age);
+      setError('sex-error', !sex);
+      setError('height-error', !height);
+      setError('weight-error', !weight);
+      setError('goal-error', !goal);
+      setError('training-style-error', !trainingStyle);
+      setError('days-per-week-error', !daysPerWeek);
+      setError('hours-per-day-error', !hoursPerDay);
+      setError('time-of-day-error', !timeOfDay);
+
+      if (!isValid) return;
+
+      const userId = localStorage.getItem('fitnus_user_id');
+      if (!userId) {
+        alert('No user ID found. Please complete initialization first.');
+        window.location.href = 'init.html';
+        return;
+      }
+
+      const bmr = calculateBmr({ sex, age, height, weight });
+      const calorieGoal = adjustCaloriesForGoal(bmr, goal);
+      const weeklyMinutes = Number(daysPerWeek) * Number(hoursPerDay) * 60;
+
+      // Load existing profile to preserve any other fields
+      const existingProfile = localStorage.getItem('fitnus_profile');
+      let existingData = {};
+      if (existingProfile) {
+        try {
+          existingData = JSON.parse(existingProfile);
+        } catch (e) {
+          console.warn('Could not parse existing profile:', e);
+        }
+      }
+
+      // Update payload - preserve existing data, update changed fields
+      const payload = {
+        ...existingData, // Preserve any existing fields not in the form
+        user_id: userId,
+        age: Number(age),
+        sex,
+        height_cm: Number(height),
+        weight_kg: Number(weight),
+        goal,
+        training_style: trainingStyle,
+        days_per_week: Number(daysPerWeek),
+        hours_per_day: Number(hoursPerDay),
+        preferred_time_of_day: timeOfDay,
+        weekly_training_minutes: Math.round(weeklyMinutes),
+        bmr: Math.round(bmr),
+        daily_calorie_goal: Math.round(calorieGoal),
+        updated_at: new Date().toISOString()
+      };
+
+      // Update localStorage (in real app, this would send to backend/database)
+      // If user_id exists in database, update; otherwise create new
+      localStorage.setItem('fitnus_profile', JSON.stringify(payload));
+
+      // Update user ID display
+      const userIdEl = document.getElementById('user-id-value');
+      if (userIdEl) userIdEl.textContent = userId;
+
+      // Show success message
+      if (successMessage) {
+        successMessage.textContent = 'Settings updated successfully! Your BMR: ' + payload.bmr + ' kcal, Daily goal: ' + payload.daily_calorie_goal + ' kcal. Profile updated at ' + new Date().toLocaleTimeString() + '.';
+        successMessage.classList.add('show');
+        setTimeout(() => {
+          successMessage.classList.remove('show');
+        }, 5000);
+      }
+
+      // Send payload to backend/database API
+      const API_BASE_URL = 'http://localhost:8000/api';
+      
+      fetch(`${API_BASE_URL}/v1/settings`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-User-ID': userId
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(response => {
+        if (!response.ok) {
+          return response.json().then(err => { throw new Error(err.detail || 'Failed to update settings'); });
+        }
+        return response.json();
+      })
+      .then(data => {
+        console.log('Settings updated successfully:', data);
+      })
+      .catch(error => {
+        console.error('Error updating settings:', error);
+        // Still show success message since we saved to localStorage
+      });
+    });
+  </script>
+</body>
+</html>
+

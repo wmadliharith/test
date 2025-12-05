@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitnus</title>
+  <style>
+    :root {
+      --bg: #f4f5f9;
+      --bg-soft: #ffffff;
+      --navy: #111827;
+      --navy-soft: #e5e7eb;
+      --accent: #ff7a1a;
+      --accent-warm: #ff7a1a;
+      --accent-soft: rgba(255, 122, 26, 0.09);
+      --accent-strong: #ea580c;
+      --text-main: #111827;
+      --text-soft: #6b7280;
+      --card-soft: #ffffff;
+      --shadow-soft: 0 22px 60px rgba(15, 23, 42, 0.12);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 26, 0.12), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text-main);
+    }
+
+    .home-shell {
+      flex: 1;
+      max-width: 1160px;
+      padding: 2.25rem 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      background: var(--bg-soft);
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .app-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .logo-symbol {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 20% 0%, #fef3c7, #ff7a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-weight: 800;
+      font-size: 1.3rem;
+      box-shadow: 0 16px 32px rgba(249, 115, 22, 0.45);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text-main {
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .settings-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #4b5563;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      text-decoration: none;
+    }
+
+    .settings-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.18);
+      border-color: rgba(107, 114, 128, 0.5);
+    }
+
+    .settings-btn span {
+      font-size: 1.3rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .left-column,
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .home-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.3rem;
+      align-items: center;
+    }
+
+    .home-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.35rem, 3.6vw, 3.05rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--text-soft);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 22px;
+      padding: 0.9rem;
+      background: radial-gradient(circle at top left, rgba(255, 122, 26, 0.2), transparent 65%),
+        linear-gradient(135deg, #111827, #020617);
+      color: #f9fafb;
+      overflow: hidden;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .hero-visual-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-width: 60%;
+      font-size: 0.8rem;
+    }
+
+    .hero-highlight {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.9;
+    }
+
+    .hero-metric {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .hero-visual-right {
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+    }
+
+    .hero-pill {
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      background: rgba(15, 23, 42, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .section-title span:last-child {
+      font-size: 0.8rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .category-card {
+      border-radius: 22px;
+      padding: 1.2rem 1rem;
+      background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.05), transparent 55%),
+        var(--card-soft);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease,
+        background 0.14s ease;
+    }
+
+    .category-card--primary {
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 26, 0.2), transparent 60%),
+        linear-gradient(145deg, #f97316, #fb923c);
+      border-color: rgba(249, 115, 22, 0.9);
+    }
+
+    .category-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .category-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .category-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .category-card--primary .category-icon {
+      background: linear-gradient(135deg, #fef3c7, #f97316);
+      color: #111827;
+      border-color: rgba(248, 250, 252, 0.6);
+    }
+
+    .category-card--nutrition .category-icon {
+      background: linear-gradient(135deg, #dcfce7, #22c55e);
+      color: #166534;
+      border-color: rgba(190, 242, 100, 0.8);
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+      border-color: rgba(248, 113, 22, 0.6);
+    }
+
+    .streaks-row {
+      margin-top: 0.7rem;
+    }
+
+    .streak-visual-card {
+      border-radius: 22px;
+      padding: 1.1rem 1rem 1rem;
+      background: linear-gradient(135deg, #ffffff, #fef3c7);
+      border: 1px solid #fee2b7;
+      box-shadow: 0 18px 40px rgba(248, 113, 22, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .streak-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .streak-main {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .streak-fire {
+      width: 32px;
+      height: 32px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f97316, #fb923c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fefce8;
+      box-shadow: 0 14px 26px rgba(248, 113, 22, 0.6);
+      font-size: 1.2rem;
+    }
+
+    .streak-text-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .streak-text-main span:first-child {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      color: #9ca3af;
+    }
+
+    .streak-days {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #92400e;
+    }
+
+    .streak-badge {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      color: #047857;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .streak-graph {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.35rem;
+      height: 58px;
+    }
+
+    .streak-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: #fee2b7;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .streak-bar::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: var(--fill, 40%);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f97316, #ea580c);
+    }
+
+    .streak-bar.is-nutrition::after {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+    }
+
+    .streak-bar.is-challenge::after {
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+    }
+
+    .streak-legend {
+      display: flex;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .streak-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .streak-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f97316;
+    }
+
+    .streak-dot.is-nutrition {
+      background: #22c55e;
+    }
+
+    .streak-dot.is-challenge {
+      background: #3b82f6;
+    }
+
+    .right-column {
+      gap: 1rem;
+    }
+
+    .daily-card,
+    .projection-card {
+      border-radius: 26px;
+      padding: 1.3rem 1.3rem 1.1rem;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .card-header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .card-header-title span:first-child {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .card-header-title span:last-child {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .chip {
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: #f9fafb;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      font-size: 0.75rem;
+      color: var(--accent-strong);
+    }
+
+    .user-id-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.8rem;
+    }
+
+    .user-id-row label {
+      white-space: nowrap;
+      color: var(--text-soft);
+    }
+
+    .user-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: var(--text-main);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .user-input::placeholder {
+      color: rgba(156, 163, 175, 0.8);
+    }
+
+    .cta-small {
+      border-radius: 999px;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      background: linear-gradient(135deg, #fed7aa, #f97316);
+      color: #111827;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .daily-body {
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .quote {
+      font-style: italic;
+      color: var(--accent-strong);
+    }
+
+    .challenge {
+      border-radius: 14px;
+      padding: 0.7rem 0.8rem;
+      background: #fff7ed;
+      border: 1px dashed rgba(249, 115, 22, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .challenge-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: rgba(194, 65, 12, 0.95);
+    }
+
+    .challenge-main {
+      font-size: 0.82rem;
+    }
+
+    .projection-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .projection-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .projection-main strong {
+      font-size: 1.1rem;
+    }
+
+    .projection-pill {
+      margin-top: 0.3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #166534;
+      font-size: 0.75rem;
+    }
+
+    .projection-number {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .projection-sub {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 900px) {
+      .home-shell {
+        padding: 1.8rem 1.4rem 2rem;
+        max-width: 100%;
+      }
+
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .right-column {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .category-grid,
+      .streaks-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="home-shell">
+    <header class="app-bar">
+      <div class="logo-mark">
+        <div class="logo-symbol">F</div>
+        <div class="logo-text">
+          <span class="logo-text-main">Fitnus</span>
+          <span class="logo-text-sub">Move • Nourish • Repeat</span>
+        </div>
+      </div>
+      <a href="settings.html" class="settings-btn" aria-label="Open settings">
+        <span>⚙️</span>
+      </a>
+    </header>
+
+    <section class="layout">
+      <section class="left-column" aria-label="Overview and navigation">
+        <header class="home-header">
+          <div class="home-copy">
+            <div class="pill">
+              <span class="pill-dot"></span>
+              <span>Today with Claude</span>
+            </div>
+            <h1>Fitnus</h1>
+            <p class="tagline">Your balanced hub for movement, meals, and mindful habits.</p>
+          </div>
+          <aside class="hero-visual" aria-hidden="true">
+            <div class="hero-visual-left">
+              <span class="hero-highlight">Today's snapshot</span>
+              <span class="hero-metric">2,318 kcal · 8,420 steps</span>
+              <span>You're on track to hit both your workout and nutrition goals.</span>
+            </div>
+            <div class="hero-visual-right">
+              <div class="hero-pill">
+                <span>🥗</span>
+                <span>Protein: 68 / 90g</span>
+              </div>
+              <div class="hero-pill">
+                <span>🏋️</span>
+                <span>Next: Full‑body in 2h</span>
+              </div>
+              <div class="hero-pill">
+                <span>🔥</span>
+                <span>Streak: 7 days</span>
+              </div>
+            </div>
+          </aside>
+        </header>
+
+        <div>
+          <div class="section-title">
+            <span>Where do you want to go?</span>
+            <span>Tap a category to open</span>
+          </div>
+          <div class="category-grid">
+            <article class="category-card category-card--primary">
+              <div class="category-icon">🏋️‍♀️</div>
+              <div class="category-label">Workouts</div>
+              <div class="category-sub">Plans, sessions, and progress.</div>
+            </article>
+
+            <a href="nutrition.html" class="category-card category-card--nutrition" style="text-decoration: none; color: inherit;">
+              <div class="category-icon">🥗</div>
+              <div class="category-label">Nutrition</div>
+              <div class="category-sub">Meals, macros, and daily goals.</div>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <span>Streaks</span>
+            <span>Last 7 days</span>
+          </div>
+          <div class="streaks-row">
+            <article class="streak-visual-card">
+              <div class="streak-header">
+                <div class="streak-main">
+                  <div class="streak-fire">🔥</div>
+                  <div class="streak-text-main">
+                    <span>Overall streak</span>
+                    <span class="streak-days">7 days active</span>
+                  </div>
+                </div>
+                <div class="streak-badge">On fire</div>
+              </div>
+
+              <div class="streak-graph" aria-hidden="true">
+                <div class="streak-bar" style="--fill: 35%;"></div>
+                <div class="streak-bar is-nutrition" style="--fill: 55%;"></div>
+                <div class="streak-bar" style="--fill: 75%;"></div>
+                <div class="streak-bar is-challenge" style="--fill: 45%;"></div>
+                <div class="streak-bar" style="--fill: 65%;"></div>
+                <div class="streak-bar is-nutrition" style="--fill: 80%;"></div>
+                <div class="streak-bar is-challenge" style="--fill: 50%;"></div>
+              </div>
+
+              <div class="streak-legend">
+                <div class="streak-legend-item">
+                  <span class="streak-dot"></span>
+                  <span>Workouts</span>
+                </div>
+                <div class="streak-legend-item">
+                  <span class="streak-dot is-nutrition"></span>
+                  <span>Nutrition goals</span>
+                </div>
+                <div class="streak-legend-item">
+                  <span class="streak-dot is-challenge"></span>
+                  <span>Daily challenges</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="right-column" aria-label="Claude insights">
+        <article class="daily-card">
+          <header class="card-header">
+            <div class="card-header-title">
+              <span>Daily message</span>
+              <span>Quote and challenge from Claude</span>
+            </div>
+            <span class="chip">Nutrition &amp; training</span>
+          </header>
+
+          <div class="user-id-row">
+            <label for="user-id">User ID</label>
+            <input id="user-id" class="user-input" type="text" placeholder="Enter your user_id" />
+            <button class="cta-small" type="button">Refresh</button>
+          </div>
+
+          <div class="daily-body">
+            <p class="quote">
+              “Small, consistent choices shape the future version of you more than any single big
+              day.”
+            </p>
+            <div class="challenge">
+              <span class="challenge-label">Today's nutritional challenge</span>
+              <span class="challenge-main">
+                Claude will create a 1‑day micro‑challenge based on your stats — for now, imagine:
+                <strong>add 20g of protein</strong> across your meals and <strong>2 extra cups of
+                water</strong>.
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="projection-card">
+          <header class="card-header">
+            <div class="card-header-title">
+              <span>One‑month outlook</span>
+              <span>Based on your current consistency</span>
+            </div>
+            <span class="chip">Estimated weight</span>
+          </header>
+
+          <div class="projection-body">
+            <div class="projection-main">
+              <span>Stay consistent with your current workout and nutrition habits and in ~30
+                days you may reach:</span>
+              <div class="projection-pill">
+                <span>📈</span>
+                <span>Claude refines this as your history grows</span>
+              </div>
+            </div>
+            <div>
+              <div class="projection-number">54.2 kg</div>
+              <div class="projection-sub">± 1.3 kg • illustrative only</div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // API Base URL - adjust this to match your backend URL
+    const API_BASE_URL = 'http://localhost:8000/api';
+    
+    // Hydrate user ID if available
+    (function hydrateUserId() {
+      const stored = localStorage.getItem('fitnus_user_id');
+      const input = document.getElementById('user-id');
+      if (stored && input) {
+        input.value = stored;
+      }
+    }());
+
+    // Refresh button handler
+    const refreshBtn = document.querySelector('.cta-small');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', async function() {
+        const userId = document.getElementById('user-id').value;
+        if (!userId) {
+          alert('Please enter a User ID first');
+          return;
+        }
+        
+        localStorage.setItem('fitnus_user_id', userId);
+        await loadDashboardData(userId);
+      });
+    }
+
+    // Load dashboard data (daily message and projection)
+    async function loadDashboardData(userId) {
+      try {
+        // Fetch daily message
+        const dailyResponse = await fetch(`${API_BASE_URL}/v1/dashboard/daily-message`, {
+          headers: {
+            'X-User-ID': userId
+          }
+        });
+        
+        if (dailyResponse.ok) {
+          const dailyData = await dailyResponse.json();
+          updateDailyMessage(dailyData);
+        }
+
+        // Fetch projection
+        const projectionResponse = await fetch(`${API_BASE_URL}/v1/dashboard/projection`, {
+          headers: {
+            'X-User-ID': userId
+          }
+        });
+        
+        if (projectionResponse.ok) {
+          const projectionData = await projectionResponse.json();
+          updateProjection(projectionData);
+        }
+
+        // Fetch daily summary for hero visual
+        const today = new Date().toISOString().split('T')[0];
+        const summaryResponse = await fetch(`${API_BASE_URL}/v1/nutrition/daily-summary/${today}`, {
+          headers: {
+            'X-User-ID': userId
+          }
+        });
+        
+        if (summaryResponse.ok) {
+          const summaryData = await summaryResponse.json();
+          updateHeroVisual(summaryData);
+        }
+      } catch (error) {
+        console.error('Error loading dashboard data:', error);
+      }
+    }
+
+    function updateDailyMessage(data) {
+      const quoteEl = document.querySelector('.quote');
+      const challengeEl = document.querySelector('.challenge-main');
+      
+      if (quoteEl && data.quote) {
+        quoteEl.textContent = `"${data.quote}"`;
+      }
+      
+      if (challengeEl && data.challenge) {
+        challengeEl.innerHTML = data.challenge;
+      }
+    }
+
+    function updateProjection(data) {
+      const projectionNumber = document.querySelector('.projection-number');
+      if (projectionNumber && data.one_month) {
+        projectionNumber.textContent = `${data.one_month} kg`;
+      }
+    }
+
+    function updateHeroVisual(data) {
+      const heroMetric = document.querySelector('.hero-metric');
+      if (heroMetric && data.calories !== undefined) {
+        heroMetric.textContent = `${Math.round(data.calories)} kcal · ${Math.round(data.protein || 0)}g protein`;
+      }
+    }
+
+    // Load data on page load if user ID exists
+    window.addEventListener('DOMContentLoaded', function() {
+      const userId = localStorage.getItem('fitnus_user_id');
+      if (userId) {
+        const input = document.getElementById('user-id');
+        if (input) input.value = userId;
+        loadDashboardData(userId);
+      }
+    });
+  </script>
+</body>
+</html>
+

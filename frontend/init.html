@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitnus · Get Started</title>
+  <style>
+    :root {
+      --bg: #f4f5f9;
+      --card: #ffffff;
+      --accent: #ff7a1a;
+      --accent-soft: rgba(255, 122, 26, 0.08);
+      --accent-strong: #ea580c;
+      --text-main: #111827;
+      --text-soft: #6b7280;
+      --error: #b91c1c;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 26, 0.12), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.06), transparent 60%),
+        var(--bg);
+    }
+
+    .shell {
+      width: min(640px, 96vw);
+      background: var(--card);
+      border-radius: 32px;
+      padding: 2.1rem 2.3rem 2rem;
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.14);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.6rem;
+    }
+
+    .logo-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+      gap: 1rem;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .logo-symbol {
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 20% 0%, #fef3c7, #ff7a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 14px 26px rgba(249, 115, 22, 0.45);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text-main {
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .user-id-chip {
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      margin: 0 0 0.3rem;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      margin: 0 0 1.1rem;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .init-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .init-right {
+      border-radius: 22px;
+      padding: 1rem;
+      background: radial-gradient(circle at top left, rgba(255, 122, 26, 0.2), transparent 60%),
+        linear-gradient(145deg, #111827, #020617);
+      color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .init-right h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .init-stats {
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .init-stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .init-label {
+      opacity: 0.75;
+      font-size: 0.78rem;
+    }
+
+    .init-value {
+      font-weight: 600;
+    }
+
+    .init-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+      font-size: 0.75rem;
+    }
+
+    .init-tag {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(249, 115, 22, 0.6);
+    }
+
+    .init-graphic {
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.3rem;
+      height: 64px;
+    }
+
+    .init-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(31, 41, 55, 0.85);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .init-bar::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: var(--fill, 40%);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f97316, #ea580c);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field-row {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .field-row .field {
+      flex: 1;
+    }
+
+    input,
+    select {
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(249, 115, 22, 0.3);
+      border-color: rgba(249, 115, 22, 0.7);
+      background: #ffffff;
+    }
+
+    .helper {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .error {
+      margin-top: 0.2rem;
+      font-size: 0.78rem;
+      color: var(--error);
+      display: none;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .primary-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      background: linear-gradient(135deg, #fed7aa, #f97316);
+      color: #111827;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(249, 115, 22, 0.35);
+    }
+
+    .summary {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 16px;
+      background: #f9fafb;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      display: none;
+    }
+
+    .summary strong {
+      color: var(--accent-strong);
+    }
+
+    a.dashboard-link {
+      color: var(--accent-strong);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        padding: 1.8rem 1.6rem 1.7rem;
+        border-radius: 24px;
+      }
+
+      .field-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="logo-row">
+      <div class="logo-mark">
+        <div class="logo-symbol">F</div>
+        <div class="logo-text">
+          <span class="logo-text-main">Fitnus</span>
+          <span class="logo-text-sub">Onboarding</span>
+        </div>
+      </div>
+      <div id="user-id-chip" class="user-id-chip">User ID: …</div>
+    </div>
+
+    <section class="init-left">
+      <header>
+        <h1>Welcome to Fitnus</h1>
+        <p class="subtitle">
+          Answer a few questions so we can set a smart daily calorie goal for you.
+        </p>
+      </header>
+
+      <form id="onboard-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="10" max="100" required />
+            <div class="helper">Years</div>
+            <div class="error" id="age-error">Please enter a valid age.</div>
+          </div>
+          <div class="field">
+            <label for="sex">Sex</label>
+            <select id="sex" name="sex" required>
+              <option value="">Select</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+            <div class="helper">Used only to calculate BMR.</div>
+            <div class="error" id="sex-error">Please choose an option.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="height">Height</label>
+            <input id="height" name="height" type="number" min="120" max="230" required />
+            <div class="helper">cm</div>
+            <div class="error" id="height-error">Please enter height in cm.</div>
+          </div>
+          <div class="field">
+            <label for="weight">Weight</label>
+            <input id="weight" name="weight" type="number" min="30" max="200" required />
+            <div class="helper">kg</div>
+            <div class="error" id="weight-error">Please enter weight in kg.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="goal">Weight goal</label>
+          <select id="goal" name="goal" required>
+            <option value="">Select</option>
+            <option value="lose">Lose</option>
+            <option value="maintain">Maintain</option>
+            <option value="gain">Gain</option>
+          </select>
+          <div class="helper">This will adjust your daily calorie target.</div>
+          <div class="error" id="goal-error">Please select a goal.</div>
+        </div>
+
+        <div class="field">
+          <label for="training-style">Preferred training style</label>
+          <select id="training-style" name="training-style" required>
+            <option value="">Select</option>
+            <option value="home">Home workouts</option>
+            <option value="gym">Gym-based</option>
+            <option value="calisthenics">Calisthenics / bodyweight</option>
+            <option value="mixed">A mix of these</option>
+          </select>
+          <div class="helper">This helps Claude design workouts around your environment.</div>
+          <div class="error" id="training-style-error">Please choose a training style.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="days-per-week">How many days per week can you train?</label>
+            <input id="days-per-week" name="days-per-week" type="number" min="1" max="7" required />
+            <div class="helper">Between 1 and 7 days.</div>
+            <div class="error" id="days-per-week-error">Please enter days between 1 and 7.</div>
+          </div>
+          <div class="field">
+            <label for="hours-per-day">Hours available per training day</label>
+            <input id="hours-per-day" name="hours-per-day" type="number" min="0.25" max="4" step="0.25" required />
+            <div class="helper">Example: 0.5, 1, 1.5 hours.</div>
+            <div class="error" id="hours-per-day-error">Please enter between 0.25 and 4 hours.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="time-of-day">Preferred time of day</label>
+          <select id="time-of-day" name="time-of-day" required>
+            <option value="">Select</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="evening">Evening</option>
+            <option value="flexible">I'm flexible</option>
+          </select>
+          <div class="helper">Used to suggest when to schedule your sessions and timers.</div>
+          <div class="error" id="time-of-day-error">Please choose a time of day.</div>
+        </div>
+
+        <div class="footer-row">
+          <p>We’ll use this to calculate your BMR, calorie goal, and a weekly workout plan.</p>
+          <button type="submit" class="primary-btn">Save &amp; continue</button>
+        </div>
+      </form>
+
+      <div id="summary" class="summary"></div>
+    </section>
+
+    <aside class="init-right">
+      <h2>Your week at a glance</h2>
+      <div class="init-stats">
+        <div class="init-stat-row">
+          <span class="init-label">Training style</span>
+          <span id="init-training-style" class="init-value">Not set yet</span>
+        </div>
+        <div class="init-stat-row">
+          <span class="init-label">Time commitment</span>
+          <span id="init-time-commitment" class="init-value">—</span>
+        </div>
+        <div class="init-stat-row">
+          <span class="init-label">BMR &amp; daily goal</span>
+          <span id="init-bmr-goal" class="init-value">—</span>
+        </div>
+        <div class="init-stat-row">
+          <span class="init-label">What Claude can do</span>
+          <span class="init-value">Weekly plan · Saved workouts · Free timer</span>
+        </div>
+      </div>
+      <div class="init-tags">
+        <span class="init-tag">Personalised weekly set</span>
+        <span class="init-tag">Editable workouts</span>
+        <span class="init-tag">Built‑in rest days</span>
+        <span class="init-tag">Nutrition‑aware sessions</span>
+      </div>
+      <div class="init-graphic">
+        <div class="init-bar" id="init-bar-1" style="--fill: 35%;"></div>
+        <div class="init-bar" id="init-bar-2" style="--fill: 55%;"></div>
+        <div class="init-bar" id="init-bar-3" style="--fill: 75%;"></div>
+        <div class="init-bar" id="init-bar-4" style="--fill: 45%;"></div>
+        <div class="init-bar" id="init-bar-5" style="--fill: 65%;"></div>
+      </div>
+      <p style="font-size:0.78rem; opacity:0.85;">
+        This card updates to reflect the BMR, calorie goal and weekly training time we calculate
+        from your answers on the left.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+
+    function generateRandomUserId() {
+      const base = 'fitnus_';
+      const random = Math.random().toString(36).substring(2, 10);
+      return base + random;
+    }
+
+    function ensureUserId() {
+      let id = localStorage.getItem('fitnus_user_id');
+      if (!id) {
+        id = generateRandomUserId();
+        localStorage.setItem('fitnus_user_id', id);
+      }
+      const chip = document.getElementById('user-id-chip');
+      if (chip) chip.textContent = 'User ID: ' + id;
+      return id;
+    }
+
+    function calculateBmr({ sex, age, height, weight }) {
+      const a = Number(age);
+      const h = Number(height);
+      const w = Number(weight);
+      if (sex === 'female') {
+        return 10 * w + 6.25 * h - 5 * a - 161;
+      }
+      return 10 * w + 6.25 * h - 5 * a + 5;
+    }
+
+    function adjustCaloriesForGoal(bmr, goal) {
+      if (goal === 'lose') return bmr - 300;
+      if (goal === 'gain') return bmr + 300;
+      return bmr;
+    }
+
+    ensureUserId();
+
+    const form = document.getElementById('onboard-form');
+    const summaryBox = document.getElementById('summary');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const age = document.getElementById('age').value;
+      const sex = document.getElementById('sex').value;
+      const height = document.getElementById('height').value;
+      const weight = document.getElementById('weight').value;
+      const goal = document.getElementById('goal').value;
+      const trainingStyle = document.getElementById('training-style').value;
+      const daysPerWeek = document.getElementById('days-per-week').value;
+      const hoursPerDay = document.getElementById('hours-per-day').value;
+      const timeOfDay = document.getElementById('time-of-day').value;
+
+      let isValid = true;
+
+      function setError(id, show) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = show ? 'block' : 'none';
+        if (show) isValid = false;
+      }
+
+      setError('age-error', !age);
+      setError('sex-error', !sex);
+      setError('height-error', !height);
+      setError('weight-error', !weight);
+      setError('goal-error', !goal);
+      setError('training-style-error', !trainingStyle);
+      setError('days-per-week-error', !daysPerWeek);
+      setError('hours-per-day-error', !hoursPerDay);
+      setError('time-of-day-error', !timeOfDay);
+
+      if (!isValid) return;
+
+      const bmr = calculateBmr({ sex, age, height, weight });
+      const calorieGoal = adjustCaloriesForGoal(bmr, goal);
+      const weeklyMinutes = Number(daysPerWeek) * Number(hoursPerDay) * 60;
+
+      const payload = {
+        user_id: localStorage.getItem('fitnus_user_id'),
+        age: Number(age),
+        sex,
+        height_cm: Number(height),
+        weight_kg: Number(weight),
+        goal,
+        training_style: trainingStyle,
+        days_per_week: Number(daysPerWeek),
+        hours_per_day: Number(hoursPerDay),
+        preferred_time_of_day: timeOfDay,
+        weekly_training_minutes: Math.round(weeklyMinutes),
+        bmr: Math.round(bmr),
+        daily_calorie_goal: Math.round(calorieGoal)
+      };
+
+      // Send payload to backend API
+      const API_BASE_URL = 'http://localhost:8000/api';
+      
+      fetch(`${API_BASE_URL}/v1/settings`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-User-ID': payload.user_id
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(response => {
+        if (!response.ok) {
+          return response.json().then(err => { throw new Error(err.detail || 'Failed to create profile'); });
+        }
+        return response.json();
+      })
+      .then(data => {
+        console.log('Profile created successfully:', data);
+        localStorage.setItem('fitnus_profile', JSON.stringify(payload));
+      })
+      .catch(error => {
+        console.error('Error creating profile:', error);
+        // Still save to localStorage as fallback
+        localStorage.setItem('fitnus_profile', JSON.stringify(payload));
+      });
+
+      // Update the right-hand "week at a glance" widget with real values
+      const trainingStyleText = {
+        home: 'Home workouts',
+        gym: 'Gym-based',
+        calisthenics: 'Calisthenics',
+        mixed: 'Mixed approach'
+      }[trainingStyle] || trainingStyle;
+
+      const trainingStyleEl = document.getElementById('init-training-style');
+      const timeCommitEl = document.getElementById('init-time-commitment');
+      const bmrGoalEl = document.getElementById('init-bmr-goal');
+
+      if (trainingStyleEl) {
+        trainingStyleEl.textContent = trainingStyleText + ' · ' + timeOfDay + ' sessions';
+      }
+      if (timeCommitEl) {
+        timeCommitEl.textContent =
+          payload.days_per_week + ' days · ~' + payload.hours_per_day + ' h / day (' +
+          payload.weekly_training_minutes + ' min / week)';
+      }
+      if (bmrGoalEl) {
+        bmrGoalEl.textContent =
+          payload.bmr + ' kcal BMR → ' + payload.daily_calorie_goal + ' kcal target';
+      }
+
+      // Roughly scale bars based on weekly training minutes (capped for display)
+      const maxMinutes = 7 * 4 * 60; // 7 days * 4h * 60
+      const ratio = Math.min(weeklyMinutes / maxMinutes, 1) || 0.1;
+      const baseHeights = [0.3, 0.5, 0.7, 0.45, 0.6];
+      baseHeights.forEach((base, idx) => {
+        const bar = document.getElementById('init-bar-' + (idx + 1));
+        if (bar) {
+          const fill = Math.round(25 + base * ratio * 60);
+          bar.style.setProperty('--fill', fill + '%');
+        }
+      });
+
+      if (summaryBox) {
+        summaryBox.style.display = 'block';
+        summaryBox.innerHTML =
+          'Profile saved successfully! Estimated BMR: <strong>' + payload.bmr +
+          ' kcal</strong>, daily calorie goal: <strong>' +
+          payload.daily_calorie_goal +
+          ' kcal</strong>. <a href="index.html" class="dashboard-link" style="display: inline-block; margin-top: 0.75rem; padding: 0.6rem 1.2rem; border-radius: 12px; background: linear-gradient(135deg, #fed7aa, #f97316); color: #111827; text-decoration: none; font-weight: 600; font-size: 0.9rem; box-shadow: 0 14px 30px rgba(249, 115, 22, 0.35);">Go to Homepage →</a>';
+      }
+    });
+  </script>
+</body>
+</html>
+
+
